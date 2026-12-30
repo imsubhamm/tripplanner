@@ -1,0 +1,84 @@
+import type { HanoiStop, TravelMode } from "@/data/hanoi-day1";
+
+export interface RoutedProfile {
+  provider: string;
+  distanceMeters: number;
+  durationSeconds: number;
+  coordinates: [number, number][];
+}
+
+export interface RoutedLeg {
+  id: string;
+  profiles: Partial<Record<TravelMode, RoutedProfile>>;
+  errors: Partial<Record<TravelMode, string>>;
+}
+
+export interface HanoiRoutePayload {
+  ok: true;
+  fetchedAt: string;
+  legs: RoutedLeg[];
+}
+
+export function isHanoiRoutePayload(value: unknown): value is HanoiRoutePayload {
+  if (!value || typeof value !== "object") return false;
+  const payload = value as HanoiRoutePayload;
+  return payload.ok === true && Array.isArray(payload.legs);
+}
+
+export function modeLabel(mode: TravelMode): string {
+  return mode === "walking" ? "Walking" : "Grab / Taxi";
+}
+
+export function formatDistance(meters: number): string {
+  if (!Number.isFinite(meters) || meters < 0) return "";
+  if (meters < 1000) return `${Math.round(meters)} m`;
+  return `${(meters / 1000).toFixed(2)} km`;
+}
+
+export function formatDuration(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "";
+  if (seconds < 60) return `${Math.max(1, Math.round(seconds))} sec`;
+  const minutes = seconds / 60;
+  if (minutes < 20) {
+    const rounded = Math.round(minutes * 10) / 10;
+    return Number.isInteger(rounded) ? `${rounded} min` : `${rounded.toFixed(1)} min`;
+  }
+  return `${Math.round(minutes)} min`;
+}
+
+export function googleMapsUrl(from: HanoiStop, to: HanoiStop, mode: TravelMode): string {
+  const params = new URLSearchParams({
+    api: "1",
+    origin: `${from.lat},${from.lon}`,
+    destination: `${to.lat},${to.lon}`,
+    travelmode: mode === "walking" ? "walking" : "driving",
+  });
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
+function metersBetween(a: [number, number], b: [number, number]): number {
+  const earth = 6371000;
+  const lat1 = (a[0] * Math.PI) / 180;
+  const lat2 = (b[0] * Math.PI) / 180;
+  const dLat = lat2 - lat1;
+  const dLon = ((b[1] - a[1]) * Math.PI) / 180;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  return 2 * earth * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** Keep the router line, and join it to the stop when the snap point is only a short gap away. */
+export function lineTouchingStops(
+  coordinates: [number, number][],
+  from: HanoiStop,
+  to: HanoiStop,
+): [number, number][] {
+  if (coordinates.length < 2) return coordinates;
+  const next = coordinates.slice();
+  const start: [number, number] = [from.lat, from.lon];
+  const end: [number, number] = [to.lat, to.lon];
+  const startGap = metersBetween(next[0], start);
+  const endGap = metersBetween(next[next.length - 1], end);
+  if (startGap > 8 && startGap < 80) next.unshift(start);
+  if (endGap > 8 && endGap < 80) next.push(end);
+  return next;
+}

@@ -1,0 +1,608 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-fraunces);
+  --color-paper: #f3efe4;
+  --color-ink: #1b2430;
+  --color-sea: #0e6b67;
+  --color-sea-deep: #083633;
+  --color-clay: #b85a2a;
+  --color-gold: #d7b56d;
+  --color-ok: #1d6b45;
+  --color-line: #e4d9c6;
+  --color-card: #fffdf8;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+}
+
+.nav-link {
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  color: inherit;
+  white-space: nowrap;
+}
+
+header .nav-link {
+  color: #f3efe4;
+}
+
+.nav-link-active {
+  background: #f3efe4;
+  color: #083633;
+}
+
+header .nav-link:not(.nav-link-active):hover {
+  background: rgb(243 239 228 / 12%);
+}
+
+.header-button,
+.soft-button {
+  border-radius: 999px;
+  border: 1px solid rgb(243 239 228 / 30%);
+  padding: 0.35rem 0.8rem;
+  font-size: 0.875rem;
+}
+
+.soft-button {
+  border-color: var(--color-line);
+  background: var(--color-paper);
+}
+
+.header-button:disabled {
+  opacity: 0.6;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: rgb(27 36 48 / 65%);
+}
+
+.field input,
+.field select,
+.table-input {
+  border: 1px solid var(--color-line);
+  background: white;
+  border-radius: 0.6rem;
+  padding: 0.4rem 0.55rem;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+}
+
+.table-input {
+  width: 7.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.badge-user_estimate {
+  background: #f3e0c2;
+  color: #6d3b12;
+}
+
+.badge-planning_estimate {
+  background: #ece7dc;
+  color: #3d4450;
+}
+
+.badge-published_rate,
+.badge-schedule_only {
+  background: #d7ebe8;
+  color: #0e4f4c;
+}
+
+.badge-checkout_quote {
+  background: #d9efe3;
+  color: #145c38;
+}
+
+.badge-flight {
+  background: #d7ebe8;
+  color: #0e4f4c;
+}
+
+.badge-move {
+  background: #e7eef8;
+  color: #1d3f73;
+}
+
+.badge-see {
+  background: #f3e0c2;
+  color: #6d3b12;
+}
+
+.badge-eat {
+  background: #f8e7d8;
+  color: #8a3d16;
+}
+
+.badge-rest,
+.badge-sleep {
+  background: #ece7dc;
+  color: #3d4450;
+}
+
+.badge-watch {
+  background: #f6e4cf;
+  color: #7a3e12;
+}
+
+.hanoi-boot {
+  padding: 1.5rem;
+  color: #1b2430;
+}
+
+.hanoi-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 65%) minmax(0, 35%);
+  height: 100%;
+  min-height: 0;
+  background: white;
+  color: #1b2430;
+}
+
+.hanoi-map-column {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  border-right: 1px solid #d9d3c7;
+}
+
+.hanoi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid #e4d9c6;
+  background: white;
+  font-size: 0.78rem;
+}
+
+.hanoi-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 2rem;
+  border-top-width: 4px;
+}
+
+.swatch-walk {
+  border-top-style: dashed;
+  border-top-color: #1d4ed8;
+}
+
+.swatch-drive {
+  border-top-style: solid;
+  border-top-color: #ea580c;
+}
+
+.swatch-selected {
+  border-top-style: solid;
+  border-top-color: #15803d;
+}
+
+.hanoi-map {
+  min-height: 0;
+  flex: 1;
+}
+
+.hanoi-leaflet {
+  height: 100%;
+  width: 100%;
+  background: #e7eef2;
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.leaflet-container img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.hanoi-marker-wrap {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.hanoi-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  height: 30px;
+  padding: 0 0.45rem 0 0.3rem;
+  border: 2px solid #111;
+  border-radius: 999px;
+  color: white;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hanoi-marker svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hanoi-marker.is-active {
+  outline: 3px solid #15803d;
+  outline-offset: 1px;
+}
+
+.kind-airport { background: #0f4c5c; }
+.kind-hotel { background: #0f3d3a; }
+.kind-restaurant { background: #9a3412; }
+.kind-sightseeing { background: #1e3a5f; }
+.kind-lake { background: #1d4e89; }
+.kind-shopping { background: #854d0e; }
+.kind-street { background: #334155; }
+
+.hanoi-side {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: white;
+}
+
+.hanoi-screen {
+  height: 100%;
+  overflow: auto;
+  padding: 1rem 1rem 1.5rem;
+}
+
+.hanoi-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0e6b67;
+}
+
+.hanoi-side h1,
+.hanoi-print h1 {
+  font-family: var(--font-fraunces), serif;
+  font-size: 1.8rem;
+  line-height: 1;
+  font-weight: 560;
+}
+
+.hanoi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.hanoi-actions button,
+.hanoi-retry,
+.hanoi-leg-actions button,
+.hanoi-leg-actions a {
+  border: 1px solid #d9d3c7;
+  border-radius: 999px;
+  background: white;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.78rem;
+  color: #1b2430;
+}
+
+.hanoi-actions button:disabled {
+  opacity: 0.45;
+}
+
+.hanoi-status,
+.hanoi-total,
+.hanoi-leg-note,
+.hanoi-notes,
+.hanoi-print p {
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #3d4450;
+}
+
+.hanoi-stops {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hanoi-stops li.is-active .hanoi-stop-button {
+  background: #e7f3f2;
+}
+
+.hanoi-stop-button {
+  display: flex;
+  width: 100%;
+  gap: 0.55rem;
+  align-items: center;
+  border-radius: 0.8rem;
+  padding: 0.35rem;
+  text-align: left;
+}
+
+.hanoi-stop-button strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.hanoi-stop-button em {
+  display: block;
+  font-style: normal;
+  font-size: 0.75rem;
+  color: #5c6570;
+}
+
+.hanoi-num {
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 700;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hanoi-leg {
+  margin: 0.15rem 0 0.45rem 2.2rem;
+  border-left: 2px solid #d9d3c7;
+  padding-left: 0.65rem;
+}
+
+.hanoi-leg.is-active {
+  border-left-color: #15803d;
+}
+
+.hanoi-leg-select {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #1b2430;
+}
+
+.hanoi-leg-select span:first-child {
+  font-weight: 650;
+}
+
+.hanoi-leg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.hanoi-leg-actions button[aria-pressed="true"] {
+  background: #083633;
+  color: white;
+  border-color: #083633;
+}
+
+.hanoi-notes h2,
+.hanoi-print h2 {
+  margin-top: 0.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hanoi-notes ul {
+  margin-top: 0.3rem;
+  padding-left: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.hanoi-popup figure {
+  margin: 0 0 0.4rem;
+}
+
+.hanoi-popup img {
+  width: 100%;
+  height: 8.5rem;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.hanoi-popup figcaption,
+.hanoi-popup-note,
+.hanoi-popup-kicker,
+.hanoi-popup-time {
+  font-size: 0.72rem;
+  color: #5c6570;
+}
+
+.hanoi-popup h3 {
+  font-family: var(--font-fraunces), serif;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.hanoi-popup p {
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.print-only {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .hanoi-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(320px, 52vh) minmax(0, 1fr);
+    overflow: auto;
+  }
+
+  .hanoi-map-column {
+    border-right: 0;
+    border-bottom: 1px solid #d9d3c7;
+  }
+}
+
+html.is-printing header,
+html.is-printing .no-print {
+  display: none !important;
+}
+
+html.is-printing .print-only {
+  display: block !important;
+}
+
+html.is-printing .map-shell,
+html.is-printing .map-stage {
+  display: block !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+html.is-printing .hanoi-layout {
+  display: grid !important;
+  grid-template-columns: 65% 35% !important;
+  grid-template-rows: auto !important;
+  width: 283mm;
+  height: 188mm;
+  overflow: hidden !important;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 7mm;
+  }
+
+  html,
+  body {
+    background: white !important;
+    height: auto !important;
+  }
+
+  header,
+  .no-print,
+  .leaflet-control-zoom,
+  nextjs-portal {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .map-shell,
+  .map-stage {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .hanoi-layout {
+    display: grid !important;
+    grid-template-columns: 65% 35% !important;
+    grid-template-rows: 188mm !important;
+    width: 100% !important;
+    height: 188mm !important;
+    overflow: hidden !important;
+    background: white !important;
+  }
+
+  .hanoi-map-column {
+    height: 188mm !important;
+    max-height: 188mm !important;
+  }
+
+  .hanoi-map,
+  .hanoi-leaflet {
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .hanoi-side {
+    overflow: hidden !important;
+    padding: 0 0 0 3mm;
+  }
+
+  .hanoi-print {
+    color: #111;
+    font-size: 8.5px;
+    line-height: 1.25;
+  }
+
+  .hanoi-print h1 {
+    font-size: 16px;
+  }
+
+  .hanoi-print h2 {
+    margin-top: 1.5mm;
+    font-size: 8px;
+  }
+
+  .hanoi-print p,
+  .hanoi-print .hanoi-notes,
+  .hanoi-print .hanoi-notes ul {
+    margin-top: 1mm;
+    font-size: 8px;
+    line-height: 1.25;
+  }
+
+  .hanoi-print table {
+    width: 100%;
+    margin-top: 1.5mm;
+    border-collapse: collapse;
+  }
+
+  .hanoi-print th,
+  .hanoi-print td {
+    border-bottom: 1px solid #bbb;
+    padding: 0.6mm 1mm;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .hanoi-print td span {
+    display: block;
+    color: #222;
+  }
+
+  .leaflet-control-attribution {
+    font-size: 8px !important;
+  }
+}

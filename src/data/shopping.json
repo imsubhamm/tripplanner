@@ -1,0 +1,116 @@
+[
+  {
+    "id": "shop-passport",
+    "name": "Both passports",
+    "detail": "Valid for at least six months after 28 February. Keep the e-visa approval with them.",
+    "status": "have"
+  },
+  {
+    "id": "shop-phone",
+    "name": "Phones, chargers, and a power bank",
+    "detail": "The 01:10 flight and the Bangkok wait are long. One shared power bank is enough.",
+    "status": "have"
+  },
+  {
+    "id": "shop-shoes",
+    "name": "Walking shoes",
+    "detail": "Old Quarter streets, Ninh Binh, and a wet boat deck. Shoes you already wear are fine.",
+    "status": "have"
+  },
+  {
+    "id": "shop-bag",
+    "name": "A small day bag",
+    "detail": "For Ha Long, Ninh Binh, Hoi An, and the island boat. Leave the big suitcases at the hotel.",
+    "status": "have"
+  },
+  {
+    "id": "shop-clothes",
+    "name": "Everyday clothes for 10 days",
+    "detail": "What you already wear. Hotels can handle a small wash if you pack light.",
+    "status": "have"
+  },
+  {
+    "id": "shop-meds",
+    "name": "Medicines you already take",
+    "detail": "Bring the strips you use at home. This is separate from motion-sickness tablets.",
+    "status": "have"
+  },
+  {
+    "id": "shop-sun",
+    "name": "Sunglasses",
+    "detail": "For My Khe, Ba Na, and the Phu Quoc boat.",
+    "status": "have"
+  },
+  {
+    "id": "shop-cards",
+    "name": "The bank cards you already use",
+    "detail": "Tell the bank you are travelling. Keep one card in the day bag and one in the room.",
+    "status": "have"
+  },
+  {
+    "id": "shop-adapter",
+    "name": "A plug adapter for Vietnam",
+    "detail": "Sockets take two flat pins or two thin round pins. A big Indian 3-pin plug needs an adapter. One shared adapter is enough.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-layer",
+    "name": "A warm layer for Ha Long",
+    "detail": "February on the boat is cold and windy. A fleece or light jacket you can sit in for six hours.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-rain",
+    "name": "A compact umbrella or rain shell",
+    "detail": "Hanoi and Ninh Binh can drizzle in February. Da Nang and Phu Quoc are in the dry season.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-swim",
+    "name": "Swimwear for both of you",
+    "detail": "My Khe, the island boat, and Long Beach. Pack it in the cabin bag on the Da Nang and Phu Quoc mornings.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-sandals",
+    "name": "Sandals",
+    "detail": "For the beach after the early flights. Walking shoes stay for the Old Quarter and Ba Na.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-screen",
+    "name": "Sunscreen",
+    "detail": "The island boat and Long Beach are the long sun days. Buy a tube you can carry in the day bag.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-motion",
+    "name": "Motion-sickness tablets",
+    "detail": "Take them before the Ha Long cruise and again before the Phu Quoc speedboat.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-pouch",
+    "name": "A waterproof pouch for the phones",
+    "detail": "Kayaking on Ha Long and spray on the island boat. One pouch that fits both phones is enough.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-visa",
+    "name": "E-visa saved offline",
+    "detail": "Save the e-visa approval on both phones before 18 February, and keep a PDF in the day bag.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-data",
+    "name": "Data that works on landing",
+    "detail": "You land in Hanoi at 05:20 and need a taxi. Turn on roaming or install a Vietnam plan before the Kolkata flight.",
+    "status": "buy"
+  },
+  {
+    "id": "shop-cash",
+    "name": "Cash for small payments",
+    "detail": "Get dong in Vietnam for the lantern boat, the night market, and short taxis. You do not need a stack of dong from Kolkata.",
+    "status": "buy"
+  }
+]
